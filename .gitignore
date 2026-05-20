@@ -2,16 +2,20 @@
 venv/
 env/
 ENV/
+*.venv
 
 # Python
 __pycache__/
 *.py[cod]
 *$py.class
-*.so
-.Python
 *.egg-info/
 dist/
 build/
+*.egg
+
+# Flask
+instance/
+.webassets-cache
 
 # IDE
 .vscode/
@@ -24,18 +28,17 @@ build/
 .DS_Store
 Thumbs.db
 
-# Cache files
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data
+*.csv
+Dataset/
+
+# Cache
 *.pkl
-*.jb
 rag_cache.pkl
-
-# Flask
-instance/
-.webassets-cache
-
-# Environment variables
-.env
-.env.local
 
 # Logs
 *.log
