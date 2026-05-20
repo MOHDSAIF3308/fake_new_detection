@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <div class="header-container">
+            <h1 class="header-title">🕵️‍♂️ Fake News Detector</h1>
+            <p class="header-subtitle">Advanced AI-Powered News Verification System</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-wrapper">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>📊 About</h3>
+                    <p>This tool uses machine learning to detect whether a news article is <strong>Real</strong> or <strong>Fake</strong>. It analyzes the text content and patterns to make predictions with high accuracy.</p>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>ℹ️ How to Use</h3>
+                    <ol>
+                        <li><strong>Copy & Paste</strong> your news article</li>
+                        <li><strong>Click</strong> 'Check News' button</li>
+                        <li><strong>Get</strong> instant results</li>
+                    </ol>
+                    <p><small>The model uses TF-IDF vectorization and Logistic Regression for prediction.</small></p>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3>📈 Statistics</h3>
+                    <div class="stats-sidebar">
+                        <div class="stat-item">
+                            <div class="stat-number" id="real-count">0</div>
+                            <div class="stat-label">✅ Real</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="fake-count">0</div>
+                            <div class="stat-label">❌ Fake</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Area -->
+            <main class="main-area">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <h2>📰 Enter News Article</h2>
+                    <textarea id="news-input" placeholder="Copy and paste the full text of the news article you want to verify..." rows="12"></textarea>
+                    
+                    <div class="char-count">
+                        <span id="char-count">0</span> characters | <span id="word-count">0</span> words
+                    </div>
+
+                    <button id="check-button" class="btn-check">🔍 Check News</button>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results-container" class="results-container" style="display: none;">
+                    <h2>Results</h2>
+                    
+                    <div id="result-card" class="result-card"></div>
+
+                    <div class="results-details">
+                        <div class="result-info">
+                            <strong>📊 Predicted Class:</strong>
+                            <span id="predicted-class"></span>
+                        </div>
+                        <div class="result-info">
+                            <strong>🎯 Confidence:</strong>
+                            <span id="confidence-score"></span>
+                        </div>
+                    </div>
+
+                    <div class="message-box" id="result-message"></div>
+
+                    <!-- Similar Articles Section (RAG) -->
+                    <div id="similar-section" style="display: none;">
+                        <h3>📚 Similar Articles from Knowledge Base</h3>
+                        <p style="color: #666; font-size: 0.9em; margin-bottom: 1rem;">Articles with similar content patterns:</p>
+                        <div id="similar-articles" class="similar-articles-container"></div>
+                    </div>
+                </div>
+
+                <!-- Error Section -->
+                <div id="error-container" class="error-container" style="display: none;"></div>
+
+                <!-- Loading Indicator -->
+                <div id="loading" class="loading" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>🔄 Analyzing article...</p>
+                </div>
+
+                <!-- Live News Section -->
+                <div id="live-news-section" class="live-news-section" style="display: none; margin-top: 2rem; border-top: 2px solid #ddd; padding-top: 2rem;">
+                    <h2>🔴 Live News Verification</h2>
+                    <p style="color: #666; margin-bottom: 1rem;">Real-time trending news matched against our knowledge base</p>
+                    
+                    <button id="load-trending-btn" class="btn-check" style="margin-bottom: 1rem;">📡 Load Trending News</button>
+                    
+                    <div id="trending-results" class="trending-results-container"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Hidden button to toggle live news (shown when results are loaded) -->
+    <style>
+        .live-news-section {
+            background: linear-gradient(135deg, rgba(31, 209, 197, 0.05) 0%, rgba(47, 134, 255, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #1fd1c5;
+        }
+    </style>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
